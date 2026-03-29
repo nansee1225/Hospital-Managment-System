@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediCare — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'DM Sans',sans-serif;
+    background:#0A0E1A;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .blob1 {
+    position:absolute; width:400px; height:400px;
+    background:rgba(255,77,109,0.15); border-radius:50%;
+    top:-100px; left:-100px; filter:blur(80px);
+  }
+  .blob2 {
+    position:absolute; width:400px; height:400px;
+    background:rgba(67,97,238,0.15); border-radius:50%;
+    bottom:-100px; right:-100px; filter:blur(80px);
+  }
+  .blob3 {
+    position:absolute; width:300px; height:300px;
+    background:rgba(76,201,240,0.1); border-radius:50%;
+    top:50%; right:20%; filter:blur(60px);
+  }
+  .login-card {
+    background:#141B2D;
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:24px;
+    padding:40px;
+    width:420px;
+    max-width:90%;
+    position:relative;
+    z-index:1;
+    animation:slideUp 0.5s ease;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .logo {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:32px; justify-content:center;
+  }
+  .logo-icon {
+    width:48px; height:48px;
+    background:linear-gradient(135deg,#FF4D6D,#F72585);
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; font-weight:800; color:#fff;
+    font-family:'Syne',sans-serif;
+  }
+  .logo-text { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:#F0F4FF; }
+  .logo-sub  { font-size:12px; color:#5A6478; margin-top:2px; }
+  .login-title {
+    font-family:'Syne',sans-serif;
+    font-size:24px; font-weight:800;
+    color:#F0F4FF; margin-bottom:6px;
+    text-align:center;
+  }
+  .login-sub {
+    font-size:13px; color:#8892A4;
+    text-align:center; margin-bottom:28px;
+  }
+  .input-group { margin-bottom:18px; }
+  .input-group label {
+    font-size:11px; color:#8892A4;
+    display:block; margin-bottom:8px;
+    font-weight:600; letter-spacing:0.8px;
+  }
+  .input-group input {
+    width:100%;
+    background:#0A0E1A;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    padding:14px 16px;
+    color:#F0F4FF;
+    font-size:14px;
+    font-family:'DM Sans',sans-serif;
+    outline:none;
+    transition:border 0.2s;
+  }
+  .input-group input:focus {
+    border-color:rgba(255,77,109,0.6);
+    box-shadow:0 0 0 3px rgba(255,77,109,0.1);
+  }
+  .input-group input::placeholder { color:#5A6478; }
+  .pwd-wrap { position:relative; }
+  .pwd-wrap input { padding-right:44px; }
+  .eye-btn {
+    position:absolute; right:14px; top:50%;
+    transform:translateY(-50%);
+    cursor:pointer; font-size:16px;
+    color:#5A6478; user-select:none;
+  }
+  .remember-row {
+    display:flex; align-items:center;
+    justify-content:space-between;
+    margin-bottom:24px;
+  }
+  .remember-row label {
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; color:#8892A4; cursor:pointer;
+  }
+  .remember-row input[type="checkbox"] { accent-color:#FF4D6D; width:16px; height:16px; }
+  .forgot { font-size:13px; color:#FF4D6D; cursor:pointer; }
+  .forgot:hover { text-decoration:underline; }
+  .login-btn {
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#FF4D6D,#F72585);
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    font-family:'Syne',sans-serif;
+    cursor:pointer;
+    transition:all 0.2s;
+    margin-bottom:20px;
+  }
+  .login-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(255,77,109,0.4);
+  }
+  .login-btn:disabled {
+    opacity:0.8;
+    cursor:not-allowed;
+    transform:none;
+  }
+  .error-msg {
+    background:rgba(255,77,109,0.1);
+    border:1px solid rgba(255,77,109,0.3);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13px;
+    color:#FF4D6D;
+    margin-bottom:16px;
+    display:none;
+    text-align:center;
+  }
+  .divider {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:16px;
+  }
+  .divider hr { flex:1; border:none; border-top:1px solid rgba(255,255,255,0.07); }
+  .divider span { font-size:12px; color:#5A6478; white-space:nowrap; }
+  .hint {
+    background:#0A0E1A;
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:10px;
+    padding:12px 16px;
+    font-size:12px;
+    color:#8892A4;
+    text-align:center;
+  }
+  .hint strong { color:#4CC9F0; }
+</style>
+</head>
+<body>
+
+<div class="blob1"></div>
+<div class="blob2"></div>
+<div class="blob3"></div>
+
+<div class="login-card">
+
+  <div class="logo">
+    <div class="logo-icon">M+</div>
+    <div>
+      <div class="logo-text">MediCare</div>
+      <div class="logo-sub">Hospital Management System</div>
+    </div>
+  </div>
+
+  <div class="login-title">Welcome Back 👋</div>
+  <div class="login-sub">Login to your admin account</div>
+
+  <div class="error-msg" id="errorMsg"></div>
+
+  <div class="input-group">
+    <label>USERNAME</label>
+    <input type="text" id="username" placeholder="Enter your username" autocomplete="off"/>
+  </div>
+
+  <div class="input-group">
+    <label>PASSWORD</label>
+    <div class="pwd-wrap">
+      <input type="password" id="password" placeholder="Enter your password"/>
+      <span class="eye-btn" id="eyeBtn">👁</span>
+    </div>
+  </div>
+
+  <div class="remember-row">
+    <label>
+      <input type="checkbox" id="remember"/>
+      Remember me
+    </label>
+    <span class="forgot">Forgot password?</span>
+  </div>
+
+  <button class="login-btn" id="loginBtn">Login</button>
+
+  <div class="divider">
+    <hr/><span>default credentials</span><hr/>
+  </div>
+
+  <div class="hint">
+    Username: <strong>admin</strong> &nbsp;|&nbsp; Password: <strong>admin123</strong>
+  </div>
+
+</div>
+
+<script>
+  // Show/hide password
+  document.getElementById('eyeBtn').addEventListener('click', function() {
+    const pwd = document.getElementById('password');
+    if (pwd.type === 'password') {
+      pwd.type = 'text';
+      this.textContent = '🙈';
+    } else {
+      pwd.type = 'password';
+      this.textContent = '👁';
+    }
+  });
+
+  // Login
+  document.getElementById('loginBtn').addEventListener('click', function() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+    const loginBtn = document.getElementById('loginBtn');
+
+    if (!username || !password) {
+      errorMsg.textContent = '⚠️ Please enter username and password!';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    errorMsg.style.display = 'none';
+    loginBtn.textContent = '⏳ Logging in...';
+    loginBtn.disabled = true;
+
+    setTimeout(function() {
+      if (username === 'admin' && password === 'admin123') {
+        loginBtn.style.background = 'linear-gradient(135deg,#06D6A0,#4CC9F0)';
+        loginBtn.textContent = '✅ Login Successful!';
+        setTimeout(function() {
+          window.location.href = 'hospital.html';
+        }, 1000);
+      } else {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Login';
+        loginBtn.style.background = 'linear-gradient(135deg,#FF4D6D,#F72585)';
+        errorMsg.textContent = '❌ Wrong username or password!';
+        errorMsg.style.display = 'block';
+      }
+    }, 1500);
+  });
+
+  // Press Enter to login
+  document.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      document.getElementById('loginBtn').click();
+    }
+  });
+</script>
+</body>
+</html>

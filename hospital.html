@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediCare Hospital Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="hospital.css"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">M+</div>
+      <div>
+        <div class="logo-text">MediCare</div>
+        <div class="logo-sub">Hospital Management</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">
+        <div class="nav-label">Main</div>
+        <div class="nav-item active" onclick="showPage('dashboard',this)">
+          <span class="icon">🏠</span> Dashboard
+        </div>
+        <div class="nav-item" onclick="showPage('patients',this)">
+          <span class="icon">🧑‍⚕️</span> Patients
+          <span class="nav-badge">5</span>
+        </div>
+        <div class="nav-item" onclick="showPage('doctors',this)">
+          <span class="icon">👨‍⚕️</span> Doctors
+        </div>
+        <div class="nav-item" onclick="showPage('appointments',this)">
+          <span class="icon">📅</span> Appointments
+          <span class="nav-badge">1</span>
+        </div>
+        <div class="nav-item" onclick="showPage('billing',this)">
+          <span class="icon">💳</span> Billing
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Other</div>
+        <div class="nav-item" onclick="showPage('rooms',this)"><span class="icon">🏥</span> Rooms</div>
+        <div class="nav-item" onclick="showPage('medicine',this)"><span class="icon">💊</span> Medicine</div>
+        <div class="nav-item" onclick="showPage('reports',this)"><span class="icon">📊</span> Reports</div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">A</div>
+        <div>
+          <div class="user-name">Admin</div>
+          <div class="user-role">Super Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="page-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Search patients, doctors..."/>
+        </div>
+        <div class="notif-btn">🔔<div class="notif-dot"></div></div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card c1">
+          <div class="stat-icon">🧑‍⚕️</div>
+          <div class="stat-val">5</div>
+          <div class="stat-label">Total Patients</div>
+          <div class="stat-change up">↑ 2 this month</div>
+        </div>
+        <div class="stat-card c2">
+          <div class="stat-icon">👨‍⚕️</div>
+          <div class="stat-val">5</div>
+          <div class="stat-label">Total Doctors</div>
+          <div class="stat-change up">↑ 1 new joined</div>
+        </div>
+        <div class="stat-card c3">
+          <div class="stat-icon">📅</div>
+          <div class="stat-val">5</div>
+          <div class="stat-label">Appointments</div>
+          <div class="stat-change up">↑ 4 completed</div>
+        </div>
+        <div class="stat-card c4">
+          <div class="stat-icon">💳</div>
+          <div class="stat-val">₹15,100</div>
+          <div class="stat-label">Revenue Collected</div>
+          <div class="stat-change down">1 pending</div>
+        </div>
+      </div>
+      <div class="quick-row">
+        <div class="quick-card">
+          <div class="quick-icon" style="background:rgba(255,77,109,0.15);">🏥</div>
+          <div><div class="quick-val" style="color:var(--primary)">2</div><div class="quick-label">Currently Admitted</div></div>
+        </div>
+        <div class="quick-card">
+          <div class="quick-icon" style="background:rgba(76,201,240,0.15);">🛏️</div>
+          <div><div class="quick-val" style="color:var(--teal)">5</div><div class="quick-label">Available Rooms</div></div>
+        </div>
+        <div class="quick-card">
+          <div class="quick-icon" style="background:rgba(6,214,160,0.15);">💊</div>
+          <div><div class="quick-val" style="color:var(--green)">5</div><div class="quick-label">Medicine Types</div></div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-title">Weekly Appointments <span>This Week</span></div>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Departments</div>
+          <div id="deptList"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Recent Patients <span onclick="showPage('patients',null)">View All →</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Blood Group</th><th>Phone</th><th>Gender</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="td-name">Rahul Gupta</td><td>B+</td><td>9811001001</td><td>Male</td><td><span class="badge green">Admitted</span></td></tr>
+              <tr><td class="td-name">Anita Sharma</td><td>A+</td><td>9811001002</td><td>Female</td><td><span class="badge green">Admitted</span></td></tr>
+              <tr><td class="td-name">Mohit Agarwal</td><td>O+</td><td>9811001003</td><td>Male</td><td><span class="badge blue">Scheduled</span></td></tr>
+              <tr><td class="td-name">Pooja Singh</td><td>AB-</td><td>9811001004</td><td>Female</td><td><span class="badge yellow">Completed</span></td></tr>
+              <tr><td class="td-name">Deepak Yadav</td><td>A-</td><td>9811001005</td><td>Male</td><td><span class="badge blue">Scheduled</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATIENTS PAGE -->
+    <div class="page" id="page-patients">
+      <div class="page-header">
+        <div><div style="font-size:13px;color:var(--text2);margin-bottom:4px;">5 total patients registered</div></div>
+        <button class="btn btn-primary">+ Add Patient</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Male</button>
+        <button class="filter-btn">Female</button>
+        <button class="filter-btn">Admitted</button>
+      </div>
+      <div class="patients-grid">
+        <div class="patient-card">
+          <div class="patient-top">
+            <div class="avatar" style="background:linear-gradient(135deg,#FF4D6D,#F72585)">RG</div>
+            <div><div class="patient-name">Rahul Gupta</div><div class="patient-id">PID-001 • Male</div></div>
+          </div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">DOB</div><div class="info-val">14 May 1990</div></div>
+            <div class="info-item"><div class="info-key">Blood</div><div class="info-val" style="color:var(--primary)">B+</div></div>
+            <div class="info-item"><div class="info-key">Phone</div><div class="info-val">9811001001</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Admitted</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top">
+            <div class="avatar" style="background:linear-gradient(135deg,#4361EE,#4CC9F0)">AS</div>
+            <div><div class="patient-name">Anita Sharma</div><div class="patient-id">PID-002 • Female</div></div>
+          </div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">DOB</div><div class="info-val">22 Sep 1985</div></div>
+            <div class="info-item"><div class="info-key">Blood</div><div class="info-val" style="color:var(--primary)">A+</div></div>
+            <div class="info-item"><div class="info-key">Phone</div><div class="info-val">9811001002</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Admitted</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top">
+            <div class="avatar" style="background:linear-gradient(135deg,#06D6A0,#4CC9F0)">MA</div>
+            <div><div class="patient-name">Mohit Agarwal</div><div class="patient-id">PID-003 • Male</div></div>
+          </div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">DOB</div><div class="info-val">30 Mar 2005</div></div>
+            <div class="info-item"><div class="info-key">Blood</div><div class="info-val" style="color:var(--primary)">O+</div></div>
+            <div class="info-item"><div class="info-key">Phone</div><div class="info-val">9811001003</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge blue" style="font-size:10px">Scheduled</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top">
+            <div class="avatar" style="background:linear-gradient(135deg,#FFD166,#F72585)">PS</div>
+            <div><div class="patient-name">Pooja Singh</div><div class="patient-id">PID-004 • Female</div></div>
+          </div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">DOB</div><div class="info-val">01 Dec 1978</div></div>
+            <div class="info-item"><div class="info-key">Blood</div><div class="info-val" style="color:var(--primary)">AB-</div></div>
+            <div class="info-item"><div class="info-key">Phone</div><div class="info-val">9811001004</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge yellow" style="font-size:10px">Completed</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top">
+            <div class="avatar" style="background:linear-gradient(135deg,#7B2FBE,#4361EE)">DY</div>
+            <div><div class="patient-name">Deepak Yadav</div><div class="patient-id">PID-005 • Male</div></div>
+          </div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">DOB</div><div class="info-val">19 Jul 2000</div></div>
+            <div class="info-item"><div class="info-key">Blood</div><div class="info-val" style="color:var(--primary)">A-</div></div>
+            <div class="info-item"><div class="info-key">Phone</div><div class="info-val">9811001005</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge blue" style="font-size:10px">Scheduled</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCTORS PAGE -->
+    <div class="page" id="page-doctors">
+      <div class="page-header">
+        <div style="font-size:13px;color:var(--text2);">5 doctors across 5 departments</div>
+        <button class="btn btn-primary">+ Add Doctor</button>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="doctor-banner" style="background:linear-gradient(135deg,#FF4D6D,#F72585)">
+            <div class="doctor-avatar" style="background:linear-gradient(135deg,#FF4D6D,#F72585)">RS</div>
+          </div>
+          <div class="doctor-body">
+            <div class="doctor-name">Dr. Rajesh Sharma</div>
+            <div class="doctor-spec">Cardiologist</div>
+            <div class="doctor-stats">
+              <div class="doc-stat"><div class="doc-stat-val">2</div><div class="doc-stat-label">Patients</div></div>
+              <div class="doc-stat"><div class="doc-stat-val">7yrs</div><div class="doc-stat-label">Experience</div></div>
+              <div class="doc-stat"><div class="doc-stat-val"><span class="badge green" style="font-size:9px;padding:2px 6px">Active</span></div><div class="doc-stat-label">Status</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-banner" style="background:linear-gradient(135deg,#4361EE,#4CC9F0)">
+            <div class="doctor-avatar" style="background:linear-gradient(135deg,#4361EE,#4CC9F0)">PM</div>
+          </div>
+          <div class="doctor-body">
+            <div class="doctor-name">Dr. Priya Mehta</div>
+            <div class="doctor-spec">Neurologist</div>
+            <div class="doctor-stats">
+              <div class="doc-stat"><div class="doc-stat-val">1</div><div class="doc-stat-label">Patients</div></div>
+              <div class="doc-stat"><div class="doc-stat-val">6yrs</div><div class="doc-stat-label">Experience</div></div>
+              <div class="doc-stat"><div class="doc-stat-val"><span class="badge green" style="font-size:9px;padding:2px 6px">Active</span></div><div class="doc-stat-label">Status</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-banner" style="background:linear-gradient(135deg,#06D6A0,#4CC9F0)">
+            <div class="doctor-avatar" style="background:linear-gradient(135deg,#06D6A0,#4CC9F0)">AK</div>
+          </div>
+          <div class="doctor-body">
+            <div class="doctor-name">Dr. Anil Kumar</div>
+            <div class="doctor-spec">Orthopedic Surgeon</div>
+            <div class="doctor-stats">
+              <div class="doc-stat"><div class="doc-stat-val">1</div><div class="doc-stat-label">Patients</div></div>
+              <div class="doc-stat"><div class="doc-stat-val">8yrs</div><div class="doc-stat-label">Experience</div></div>
+              <div class="doc-stat"><div class="doc-stat-val"><span class="badge green" style="font-size:9px;padding:2px 6px">Active</span></div><div class="doc-stat-label">Status</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-banner" style="background:linear-gradient(135deg,#FFD166,#FF4D6D)">
+            <div class="doctor-avatar" style="background:linear-gradient(135deg,#FFD166,#FF4D6D)">SR</div>
+          </div>
+          <div class="doctor-body">
+            <div class="doctor-name">Dr. Sunita Rao</div>
+            <div class="doctor-spec">Pediatrician</div>
+            <div class="doctor-stats">
+              <div class="doc-stat"><div class="doc-stat-val">1</div><div class="doc-stat-label">Patients</div></div>
+              <div class="doc-stat"><div class="doc-stat-val">5yrs</div><div class="doc-stat-label">Experience</div></div>
+              <div class="doc-stat"><div class="doc-stat-val"><span class="badge green" style="font-size:9px;padding:2px 6px">Active</span></div><div class="doc-stat-label">Status</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-banner" style="background:linear-gradient(135deg,#7B2FBE,#4361EE)">
+            <div class="doctor-avatar" style="background:linear-gradient(135deg,#7B2FBE,#4361EE)">VS</div>
+          </div>
+          <div class="doctor-body">
+            <div class="doctor-name">Dr. Vikram Singh</div>
+            <div class="doctor-spec">Emergency Medicine</div>
+            <div class="doctor-stats">
+              <div class="doc-stat"><div class="doc-stat-val">0</div><div class="doc-stat-label">Patients</div></div>
+              <div class="doc-stat"><div class="doc-stat-val">9yrs</div><div class="doc-stat-label">Experience</div></div>
+              <div class="doc-stat"><div class="doc-stat-val"><span class="badge green" style="font-size:9px;padding:2px 6px">Active</span></div><div class="doc-stat-label">Status</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS PAGE -->
+    <div class="page" id="page-appointments">
+      <div class="page-header">
+        <div style="font-size:13px;color:var(--text2);">5 appointments total • 1 upcoming</div>
+        <button class="btn btn-primary">+ New Appointment</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Scheduled</button>
+        <button class="filter-btn">Completed</button>
+        <button class="filter-btn">Cancelled</button>
+      </div>
+      <div class="appt-list">
+        <div class="appt-card">
+          <div class="appt-date"><div class="appt-day">10</div><div class="appt-month">MAR</div></div>
+          <div class="appt-info"><div class="appt-patient">Rahul Gupta</div><div class="appt-doctor">Dr. Rajesh Sharma — Cardiology</div><div class="appt-time">⏰ 10:00 AM • Chest pain</div></div>
+          <span class="badge yellow">Completed</span>
+          <div class="appt-actions"><div class="icon-btn">👁</div><div class="icon-btn">✏️</div></div>
+        </div>
+        <div class="appt-card">
+          <div class="appt-date"><div class="appt-day">11</div><div class="appt-month">MAR</div></div>
+          <div class="appt-info"><div class="appt-patient">Anita Sharma</div><div class="appt-doctor">Dr. Priya Mehta — Neurology</div><div class="appt-time">⏰ 11:30 AM • Severe headache</div></div>
+          <span class="badge yellow">Completed</span>
+          <div class="appt-actions"><div class="icon-btn">👁</div><div class="icon-btn">✏️</div></div>
+        </div>
+        <div class="appt-card">
+          <div class="appt-date"><div class="appt-day">12</div><div class="appt-month">MAR</div></div>
+          <div class="appt-info"><div class="appt-patient">Mohit Agarwal</div><div class="appt-doctor">Dr. Sunita Rao — Pediatrics</div><div class="appt-time">⏰ 09:00 AM • Fever and cough</div></div>
+          <span class="badge yellow">Completed</span>
+          <div class="appt-actions"><div class="icon-btn">👁</div><div class="icon-btn">✏️</div></div>
+        </div>
+        <div class="appt-card">
+          <div class="appt-date"><div class="appt-day">13</div><div class="appt-month">MAR</div></div>
+          <div class="appt-info"><div class="appt-patient">Pooja Singh</div><div class="appt-doctor">Dr. Anil Kumar — Orthopedics</div><div class="appt-time">⏰ 02:00 PM • Knee pain</div></div>
+          <span class="badge yellow">Completed</span>
+          <div class="appt-actions"><div class="icon-btn">👁</div><div class="icon-btn">✏️</div></div>
+        </div>
+        <div class="appt-card" style="border-color:rgba(67,97,238,0.4);background:var(--card2)">
+          <div class="appt-date" style="background:rgba(67,97,238,0.2)"><div class="appt-day" style="color:var(--secondary)">25</div><div class="appt-month">MAR</div></div>
+          <div class="appt-info"><div class="appt-patient">Deepak Yadav</div><div class="appt-doctor">Dr. Rajesh Sharma — Cardiology</div><div class="appt-time">⏰ 10:30 AM • Follow-up checkup</div></div>
+          <span class="badge blue">Scheduled</span>
+          <div class="appt-actions"><div class="icon-btn">👁</div><div class="icon-btn">✏️</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BILLING PAGE -->
+    <div class="page" id="page-billing">
+      <div class="page-header">
+        <div style="font-size:13px;color:var(--text2);">2 bills generated</div>
+        <button class="btn btn-primary">+ New Bill</button>
+      </div>
+      <div class="billing-summary">
+        <div class="bill-stat">
+          <div class="bill-stat-val" style="color:var(--green)">₹9,100</div>
+          <div class="bill-stat-label">Paid (Bill #1)</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="bill-stat">
+          <div class="bill-stat-val" style="color:var(--yellow)">₹6,000</div>
+          <div class="bill-stat-label">Partial (Bill #2 — ₹9,200 total)</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:65%;background:var(--yellow)"></div></div>
+        </div>
+        <div class="bill-stat">
+          <div class="bill-stat-val" style="color:var(--teal)">₹15,100</div>
+          <div class="bill-stat-label">Total Collected</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:83%;background:var(--teal)"></div></div>
+        </div>
+      </div>
+      <div class="billing-table">
+        <table>
+          <thead><tr><th>Bill ID</th><th>Patient</th><th>Date</th><th>Room</th><th>Doctor</th><th>Medicine</th><th>Lab</th><th>Total</th><th>Paid</th><th>Status</th><th>Mode</th></tr></thead>
+          <tbody>
+            <tr><td>#001</td><td class="td-name">Rahul Gupta</td><td>15 Mar 2026</td><td>₹4,500</td><td>₹3,000</td><td>₹850</td><td>₹550</td><td>₹9,100</td><td>₹9,100</td><td><span class="badge green">Paid</span></td><td>💳 Card</td></tr>
+            <tr><td>#002</td><td class="td-name">Anita Sharma</td><td>16 Mar 2026</td><td>₹6,000</td><td>₹2,500</td><td>₹200</td><td>₹350</td><td>₹9,200</td><td>₹6,000</td><td><span class="badge yellow">Partial</span></td><td>💵 Cash</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ROOMS PAGE -->
+    <div class="page" id="page-rooms">
+      <div class="page-header">
+        <div style="font-size:13px;color:var(--text2);">5 rooms available</div>
+        <button class="btn btn-primary">+ Add Room</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+        <div class="patient-card">
+          <div class="patient-top"><div class="avatar" style="background:linear-gradient(135deg,#06D6A0,#4CC9F0)">101</div><div><div class="patient-name">Room 101</div><div class="patient-id">General • Cardiology</div></div></div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">Type</div><div class="info-val">General</div></div>
+            <div class="info-item"><div class="info-key">Capacity</div><div class="info-val">4 Beds</div></div>
+            <div class="info-item"><div class="info-key">Charges/Day</div><div class="info-val" style="color:var(--green)">₹500</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Available</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top"><div class="avatar" style="background:linear-gradient(135deg,#4361EE,#4CC9F0)">201</div><div><div class="patient-name">Room 201</div><div class="patient-id">Private • Neurology</div></div></div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">Type</div><div class="info-val">Private</div></div>
+            <div class="info-item"><div class="info-key">Capacity</div><div class="info-val">1 Bed</div></div>
+            <div class="info-item"><div class="info-key">Charges/Day</div><div class="info-val" style="color:var(--green)">₹2,000</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Available</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top"><div class="avatar" style="background:linear-gradient(135deg,#FF4D6D,#F72585)">301</div><div><div class="patient-name">Room 301</div><div class="patient-id">ICU • Emergency</div></div></div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">Type</div><div class="info-val">ICU</div></div>
+            <div class="info-item"><div class="info-key">Capacity</div><div class="info-val">1 Bed</div></div>
+            <div class="info-item"><div class="info-key">Charges/Day</div><div class="info-val" style="color:var(--green)">₹5,000</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Available</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top"><div class="avatar" style="background:linear-gradient(135deg,#FFD166,#FF4D6D)">401</div><div><div class="patient-name">Room 401</div><div class="patient-id">General • Orthopedics</div></div></div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">Type</div><div class="info-val">General</div></div>
+            <div class="info-item"><div class="info-key">Capacity</div><div class="info-val">4 Beds</div></div>
+            <div class="info-item"><div class="info-key">Charges/Day</div><div class="info-val" style="color:var(--green)">₹500</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Available</span></div></div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-top"><div class="avatar" style="background:linear-gradient(135deg,#7B2FBE,#4361EE)">501</div><div><div class="patient-name">Room 501</div><div class="patient-id">Semi-Private • Pediatrics</div></div></div>
+          <div class="patient-info">
+            <div class="info-item"><div class="info-key">Type</div><div class="info-val">Semi-Private</div></div>
+            <div class="info-item"><div class="info-key">Capacity</div><div class="info-val">2 Beds</div></div>
+            <div class="info-item"><div class="info-key">Charges/Day</div><div class="info-val" style="color:var(--green)">₹1,200</div></div>
+            <div class="info-item"><div class="info-key">Status</div><div class="info-val"><span class="badge green" style="font-size:10px">Available</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDICINE PAGE -->
+    <div class="page" id="page-medicine">
+      <div class="page-header">
+        <div style="font-size:13px;color:var(--text2);">5 medicines in stock</div>
+        <button class="btn btn-primary">+ Add Medicine</button>
+      </div>
+      <div class="billing-table">
+        <table>
+          <thead><tr><th>ID</th><th>Medicine Name</th><th>Category</th><th>Manufacturer</th><th>Unit Price</th><th>Stock</th><th>Expiry Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#M001</td><td class="td-name">Aspirin 75mg</td><td>Antiplatelet</td><td>Sun Pharma</td><td style="color:var(--green)">₹5.00</td><td>500</td><td>30 Jun 2027</td><td><span class="badge green">In Stock</span></td></tr>
+            <tr><td>#M002</td><td class="td-name">Paracetamol 500mg</td><td>Analgesic</td><td>GSK</td><td style="color:var(--green)">₹2.00</td><td>1000</td><td>31 Jan 2028</td><td><span class="badge green">In Stock</span></td></tr>
+            <tr><td>#M003</td><td class="td-name">Amoxicillin 500mg</td><td>Antibiotic</td><td>Ranbaxy</td><td style="color:var(--green)">₹8.00</td><td>400</td><td>31 Dec 2026</td><td><span class="badge blue">Low Stock</span></td></tr>
+            <tr><td>#M004</td><td class="td-name">Ibuprofen 400mg</td><td>NSAID</td><td>Lupin</td><td style="color:var(--green)">₹6.00</td><td>600</td><td>30 Sep 2027</td><td><span class="badge green">In Stock</span></td></tr>
+            <tr><td>#M005</td><td class="td-name">Metformin 500mg</td><td>Antidiabetic</td><td>Mankind</td><td style="color:var(--green)">₹4.50</td><td>450</td><td>31 May 2027</td><td><span class="badge green">In Stock</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REPORTS PAGE -->
+    <div class="page" id="page-reports">
+      <div class="page-header">
+        <div style="font-size:13px;color:var(--text2);">Hospital performance overview</div>
+        <button class="btn btn-primary">Download Report</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card c1"><div class="stat-icon">🧑‍⚕️</div><div class="stat-val">5</div><div class="stat-label">Total Patients</div><div class="stat-change up">↑ 2 this month</div></div>
+        <div class="stat-card c2"><div class="stat-icon">📅</div><div class="stat-val">5</div><div class="stat-label">Total Appointments</div><div class="stat-change up">↑ 4 completed</div></div>
+        <div class="stat-card c3"><div class="stat-icon">🏥</div><div class="stat-val">2</div><div class="stat-label">Active Admissions</div><div class="stat-change up">↑ ongoing</div></div>
+        <div class="stat-card c4"><div class="stat-icon">💳</div><div class="stat-val">₹15,100</div><div class="stat-label">Revenue Collected</div><div class="stat-change down">1 pending</div></div>
+      </div>
+      <div class="dash-grid" style="margin-top:20px;">
+        <div class="card">
+          <div class="card-title">Department wise patients</div>
+          <div id="reportDeptList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Revenue Summary</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid var(--border);"><span style="color:var(--text2)">Total Billed</span><span style="color:var(--text);font-weight:600;">₹18,300</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid var(--border);"><span style="color:var(--text2)">Total Collected</span><span style="color:var(--green);font-weight:600;">₹15,100</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid var(--border);"><span style="color:var(--text2)">Pending Amount</span><span style="color:var(--yellow);font-weight:600;">₹3,200</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;"><span style="color:var(--text2)">Collection Rate</span><span style="color:var(--teal);font-weight:600;">82.5%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
